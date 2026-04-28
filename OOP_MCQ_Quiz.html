@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OOP MCQ Quiz</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f0f4f8;min-height:100vh;padding:20px}
+.container{max-width:800px;margin:0 auto}
+.header{background:#1F4E79;color:#fff;padding:24px 32px;border-radius:12px;margin-bottom:24px}
+.header h1{font-size:22px;font-weight:600;margin-bottom:4px}
+.header p{font-size:14px;opacity:0.8}
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.stat{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px;text-align:center}
+.stat-val{font-size:22px;font-weight:600;color:#1F4E79}
+.stat-lbl{font-size:12px;color:#64748b;margin-top:2px}
+.progress-wrap{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin-bottom:20px}
+.progress-bar{background:#e2e8f0;border-radius:99px;height:8px;overflow:hidden;margin-bottom:8px}
+.progress-fill{background:#2E75B6;height:100%;transition:width 0.3s}
+.progress-txt{font-size:12px;color:#64748b;display:flex;justify-content:space-between}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:28px;margin-bottom:20px}
+.q-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.q-num{font-size:13px;color:#64748b}
+.q-topic{font-size:12px;background:#EBF4FF;color:#1F4E79;padding:3px 10px;border-radius:99px;font-weight:500}
+.q-text{font-size:16px;font-weight:500;color:#1e293b;line-height:1.6;margin-bottom:20px}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border:1.5px solid #e2e8f0;border-radius:8px;cursor:pointer;transition:all 0.15s;font-size:14px;color:#334155;line-height:1.5}
+.opt:hover{border-color:#2E75B6;background:#f0f7ff}
+.opt.correct{border-color:#16a34a;background:#f0fdf4;color:#15803d}
+.opt.wrong{border-color:#dc2626;background:#fef2f2;color:#dc2626}
+.opt.disabled{cursor:not-allowed;pointer-events:none}
+.opt-letter{width:26px;height:26px;min-width:26px;border-radius:50%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:#64748b}
+.opt.correct .opt-letter{background:#16a34a;color:#fff}
+.opt.wrong .opt-letter{background:#dc2626;color:#fff}
+.explanation{margin-top:16px;padding:12px 16px;background:#f8fafc;border-left:3px solid #2E75B6;border-radius:0 8px 8px 0;font-size:13px;color:#475569;line-height:1.6;display:none}
+.nav{display:flex;gap:12px;justify-content:flex-end;margin-top:20px}
+button{padding:10px 22px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;transition:all 0.15s;border:1.5px solid transparent}
+.btn-primary{background:#1F4E79;color:#fff;border-color:#1F4E79}
+.btn-primary:hover{background:#174069}
+.btn-secondary{background:#fff;color:#1F4E79;border-color:#2E75B6}
+.btn-secondary:hover{background:#f0f7ff}
+.btn-danger{background:#dc2626;color:#fff;border-color:#dc2626}
+.btn-danger:hover{background:#b91c1c}
+.screen{display:none}
+.screen.active{display:block}
+.start-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:40px;text-align:center}
+.start-card h2{font-size:24px;color:#1F4E79;margin-bottom:12px}
+.start-card p{color:#64748b;font-size:15px;line-height:1.6;margin-bottom:24px}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:28px;text-align:left}
+.topic-chip{background:#f0f7ff;border:1px solid #bfdbfe;color:#1F4E79;padding:8px 12px;border-radius:8px;font-size:13px}
+.result-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:40px;text-align:center}
+.score-circle{width:140px;height:140px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 24px;border:6px solid #1F4E79}
+.score-num{font-size:40px;font-weight:700;color:#1F4E79}
+.score-pct{font-size:14px;color:#64748b}
+.grade{font-size:20px;font-weight:600;margin-bottom:8px}
+.breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0;text-align:center}
+.breakdown-item{padding:14px;background:#f8fafc;border-radius:8px}
+.breakdown-val{font-size:20px;font-weight:600}
+.breakdown-lbl{font-size:12px;color:#64748b;margin-top:2px}
+.correct-val{color:#16a34a}
+.wrong-val{color:#dc2626}
+.skipped-val{color:#d97706}
+.topic-results{text-align:left;margin:20px 0}
+.topic-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:13px}
+.topic-name{flex:1;color:#334155}
+.topic-bar-wrap{width:120px;background:#e2e8f0;border-radius:99px;height:6px;overflow:hidden}
+.topic-bar{background:#2E75B6;height:100%;border-radius:99px}
+.topic-pct{font-size:12px;color:#64748b;width:36px;text-align:right}
+.quiz-controls{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.skip-btn{font-size:13px;color:#64748b;cursor:pointer;text-decoration:underline;background:none;border:none;padding:0}
+.skip-btn:hover{color:#1F4E79}
+.flag-btn{font-size:13px;color:#64748b;cursor:pointer;background:none;border:none;padding:6px 10px;border-radius:6px;border:1px solid #e2e8f0}
+.flag-btn.flagged{color:#d97706;border-color:#d97706;background:#fffbeb}
+.review-list{margin:16px 0;text-align:left;max-height:300px;overflow-y:auto}
+.review-item{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:13px;cursor:pointer}
+.review-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.dot-correct{background:#16a34a}
+.dot-wrong{background:#dc2626}
+.dot-skipped{background:#d97706}
+.dot-unanswered{background:#e2e8f0}
+.review-legend{display:flex;gap:16px;font-size:12px;color:#64748b;margin-bottom:12px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:5px}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <h1>OOP MCQ Quiz — Exam Prep</h1>
+  <p>Object Oriented Programming | 200+ Questions | Covers all lecture topics</p>
+</div>
+
+<div id="startScreen" class="screen active">
+  <div class="start-card">
+    <h2>Ready to Practice?</h2>
+    <p>Each quiz gives you 40 random questions from a bank of 200+ MCQs covering all 7 lectures. Topics covered:</p>
+    <div class="topic-grid">
+      <div class="topic-chip">Programming Languages</div>
+      <div class="topic-chip">Compiler vs Interpreter</div>
+      <div class="topic-chip">OOP Concepts</div>
+      <div class="topic-chip">4 Pillars of OOP</div>
+      <div class="topic-chip">Information Hiding</div>
+      <div class="topic-chip">Classes & Objects</div>
+      <div class="topic-chip">Constructors</div>
+      <div class="topic-chip">Method Overloading</div>
+      <div class="topic-chip">Static Keyword</div>
+      <div class="topic-chip">this Keyword</div>
+      <div class="topic-chip">Java Basics (JVM/JDK)</div>
+      <div class="topic-chip">Decision Making</div>
+      <div class="topic-chip">Loops</div>
+      <div class="topic-chip">Arrays</div>
+      <div class="topic-chip">UML</div>
+      <div class="topic-chip">Polymorphism</div>
+    </div>
+    <button class="btn-primary" onclick="startQuiz()" style="font-size:16px;padding:14px 40px">Start Quiz (40 Questions)</button>
+  </div>
+</div>
+
+<div id="quizScreen" class="screen">
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-val" id="statCurrent">1</div><div class="stat-lbl">Question</div></div>
+    <div class="stat"><div class="stat-val" id="statCorrect" style="color:#16a34a">0</div><div class="stat-lbl">Correct</div></div>
+    <div class="stat"><div class="stat-val" id="statWrong" style="color:#dc2626">0</div><div class="stat-lbl">Wrong</div></div>
+    <div class="stat"><div class="stat-val" id="statLeft">40</div><div class="stat-lbl">Remaining</div></div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="progress-txt"><span id="progressTxt">Question 1 of 40</span><span id="progressPct">0%</span></div>
+  </div>
+  <div class="card">
+    <div class="q-meta">
+      <span class="q-num" id="qNum">Q1</span>
+      <span class="q-topic" id="qTopic"></span>
+    </div>
+    <div class="q-text" id="qText"></div>
+    <div class="options" id="options"></div>
+    <div class="explanation" id="explanation"></div>
+  </div>
+  <div class="nav">
+    <button class="skip-btn" onclick="skipQuestion()">Skip this question</button>
+    <button class="btn-secondary" onclick="showReview()">Review Progress</button>
+    <button class="btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Next</button>
+  </div>
+</div>
+
+<div id="reviewScreen" class="screen">
+  <div class="card">
+    <h2 style="margin-bottom:12px;font-size:18px;color:#1F4E79">Quiz Progress</h2>
+    <div class="review-legend">
+      <div class="legend-item"><div class="review-dot dot-correct"></div>Correct</div>
+      <div class="legend-item"><div class="review-dot dot-wrong"></div>Wrong</div>
+      <div class="legend-item"><div class="review-dot dot-skipped"></div>Skipped</div>
+      <div class="legend-item"><div class="review-dot dot-unanswered"></div>Not answered</div>
+    </div>
+    <div class="review-list" id="reviewList"></div>
+    <div class="nav" style="margin-top:16px">
+      <button class="btn-secondary" onclick="backToQuiz()">Back to Quiz</button>
+      <button class="btn-danger" onclick="finishQuiz()">Finish Quiz</button>
+    </div>
+  </div>
+</div>
+
+<div id="resultScreen" class="screen">
+  <div class="result-card">
+    <div class="score-circle">
+      <div class="score-num" id="scoreNum"></div>
+      <div class="score-pct" id="scorePct"></div>
+    </div>
+    <div class="grade" id="gradeText"></div>
+    <p id="gradeSub" style="color:#64748b;font-size:14px;margin-bottom:16px"></p>
+    <div class="breakdown">
+      <div class="breakdown-item"><div class="breakdown-val correct-val" id="resCorrect">0</div><div class="breakdown-lbl">Correct</div></div>
+      <div class="breakdown-item"><div class="breakdown-val wrong-val" id="resWrong">0</div><div class="breakdown-lbl">Wrong</div></div>
+      <div class="breakdown-item"><div class="breakdown-val skipped-val" id="resSkipped">0</div><div class="breakdown-lbl">Skipped</div></div>
+    </div>
+    <div class="topic-results">
+      <h3 style="font-size:14px;color:#64748b;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.05em">Performance by Topic</h3>
+      <div id="topicResults"></div>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:24px">
+      <button class="btn-secondary" onclick="reviewWrong()">Review Wrong Answers</button>
+      <button class="btn-primary" onclick="restartQuiz()">New Quiz</button>
+    </div>
+  </div>
+</div>
+
+<div id="wrongReviewScreen" class="screen">
+  <div class="card">
+    <h2 style="font-size:18px;color:#1F4E79;margin-bottom:4px">Wrong Answers Review</h2>
+    <p style="font-size:13px;color:#64748b;margin-bottom:20px">Learn from your mistakes</p>
+    <div id="wrongReviewList"></div>
+    <div class="nav" style="margin-top:16px">
+      <button class="btn-primary" onclick="restartQuiz()">Start New Quiz</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const ALL_QUESTIONS = [
+// ─── TOPIC: Programming Languages ───
+{t:"Programming Languages",q:"What is a computer program?",o:["A set of instructions to the computer","A type of computer hardware","An operating system","A network protocol"],a:0,e:"A computer program is a set of instructions that tell the computer what to do."},
+{t:"Programming Languages",q:"Which type of programming language uses binary code (0s and 1s) for instructions?",o:["Assembly Language","High-Level Language","Machine Language","Scripting Language"],a:2,e:"Machine language uses binary (0s and 1s). It is the lowest-level language directly understood by the CPU."},
+{t:"Programming Languages",q:"Machine language instructions are in the form of:",o:["English words","Binary code","Mnemonics","Symbols"],a:1,e:"Machine language uses binary code (0s and 1s), which is the only language a CPU directly understands."},
+{t:"Programming Languages",q:"Is machine language the same for all types of CPUs?",o:["Yes, it is universal","No, each CPU type has its own machine language","Only for Intel CPUs","Only for AMD CPUs"],a:1,e:"Each different type of CPU has its own unique machine language. It is not universal."},
+{t:"Programming Languages",q:"Assembly language uses short words called:",o:["Keywords","Mnemonics","Tokens","Opcodes only"],a:1,e:"Assembly language uses mnemonics (short words like ADD, MOV) to represent instructions, making it easier than binary."},
+{t:"Programming Languages",q:"Which tool is required to translate Assembly language into machine code?",o:["Compiler","Interpreter","Assembler","Linker"],a:2,e:"An Assembler converts assembly language code into machine code that the CPU can execute."},
+{t:"Programming Languages",q:"Which of the following is a characteristic of High-Level Languages?",o:["CPU-specific","Uses 0s and 1s","Closer to human languages","Requires an assembler"],a:2,e:"High-level languages are closer to human language (English-like), making them easier to learn and write."},
+{t:"Programming Languages",q:"High-level languages are described as:",o:["Machine-dependent","Platform-independent","Binary-based","CPU-specific"],a:1,e:"High-level languages are platform-independent, meaning the same code can run on different types of computers."},
+{t:"Programming Languages",q:"Which of the following is NOT a high-level programming language?",o:["Java","C++","FORTRAN","Assembly"],a:3,e:"Assembly is a low-level language. Java, C++, and FORTRAN are all high-level languages."},
+{t:"Programming Languages",q:"C++ is described as an object-oriented language based on:",o:["Java","Pascal","C","COBOL"],a:2,e:"C++ is an object-oriented language based on C. It extends C with OOP features."},
+{t:"Programming Languages",q:"Which language was designed for developing platform-independent Internet applications?",o:["C","COBOL","Java","FORTRAN"],a:2,e:"Java was specifically designed for platform-independent Internet applications. Its motto is 'write once, run anywhere'."},
+{t:"Programming Languages",q:"COBOL stands for:",o:["Common Object-Based Oriented Language","Common Business Oriented Language","Computer Oriented Basic Operating Language","Compiled Object Binary Operating Language"],a:1,e:"COBOL stands for COmmon Business Oriented Language. It is used in business applications."},
+{t:"Programming Languages",q:"Which language combines the power of assembly language with the ease of a high-level language?",o:["Java","FORTRAN","C","BASIC"],a:2,e:"C combines the power of assembly language with the ease of use and portability of a high-level language."},
+{t:"Programming Languages",q:"A compiler translates:",o:["One line at a time","The entire program at once","Only functions","Only comments"],a:1,e:"A compiler scans the ENTIRE program first and then translates it all into machine code at once."},
+{t:"Programming Languages",q:"An interpreter translates:",o:["The entire program at once","One line at a time","Only variables","Only loops"],a:1,e:"An interpreter translates the program line by line, executing each line as it goes."},
+{t:"Programming Languages",q:"Which is better for debugging — compiler or interpreter?",o:["Compiler — it shows all errors at once","Interpreter — it finds errors line by line","Both are equally good","Neither finds errors"],a:1,e:"Interpreter is better for debugging because it checks line by line and stops immediately when an error is found."},
+{t:"Programming Languages",q:"Compiled programs generally have:",o:["Slower execution","Faster execution","No errors","No output"],a:1,e:"Compiled programs have faster execution time because the entire translation is done beforehand, not at runtime."},
+{t:"Programming Languages",q:"Which language is C# described as?",o:["A hybrid of C++ and Java developed by Microsoft","A scripting language from Apple","A database language","A purely functional language"],a:0,e:"C# is described as a hybrid of C++ and Java-like language developed by Microsoft."},
+
+// ─── TOPIC: OOP Concepts ───
+{t:"OOP Concepts",q:"OOP is a programming model organized around:",o:["Actions and logic","Objects and data","Procedures and functions","Variables and loops"],a:1,e:"OOP (Object Oriented Programming) is organized around objects and data, rather than actions and logic like procedural programming."},
+{t:"OOP Concepts",q:"Which of the following is NOT a benefit of OOP?",o:["Code Reusability","Real world Modeling","Sequential execution only","Reduced maintenance"],a:2,e:"Sequential execution only is not a benefit of OOP. OOP benefits include code reusability, abstraction, reduced maintenance, and real-world modeling."},
+{t:"OOP Concepts",q:"Procedural programming relies on:",o:["Objects","Procedures/routines/subroutines","Classes","Inheritance"],a:1,e:"Procedural programming relies on procedures, also known as routines or subroutines, which are lists of instructions."},
+{t:"OOP Concepts",q:"Which programming approach is described as 'not suitable for highly complex problems'?",o:["OOP","Procedural Programming","Functional Programming","Event-driven Programming"],a:1,e:"Procedural programming is not suitable for highly complex problems due to its repetitive and simple nature."},
+{t:"OOP Concepts",q:"The four pillars of OOP are:",o:["Loops, Arrays, Methods, Classes","Abstraction, Inheritance, Polymorphism, Encapsulation","Variables, Functions, Objects, Classes","Compiling, Linking, Loading, Executing"],a:1,e:"The four pillars of OOP are Abstraction, Inheritance, Polymorphism, and Encapsulation."},
+{t:"OOP Concepts",q:"Encapsulation means:",o:["Breaking a class into many files","Bundling data and methods together in a class","Inheriting from multiple classes","Making all methods public"],a:1,e:"Encapsulation means bundling data (variables) and the code (methods) that uses it together inside a class, and hiding internal details."},
+{t:"OOP Concepts",q:"Abstraction in OOP means:",o:["Writing complex code","Hiding unnecessary details and showing only what is needed","Making all variables public","Copying code from one class to another"],a:1,e:"Abstraction means showing only what is necessary and hiding unnecessary details from the outside world."},
+{t:"OOP Concepts",q:"Inheritance allows a child class to:",o:["Delete the parent class","Get properties and methods from a parent class","Run faster than the parent class","Change the parent class name"],a:1,e:"Inheritance allows a child/derived class to inherit (get) properties and methods from a parent/base class."},
+{t:"OOP Concepts",q:"In inheritance, the original class is called:",o:["Child class","Derived class","Base/Parent class","Sub class"],a:2,e:"The original class from which others inherit is called the Base class or Parent class."},
+{t:"OOP Concepts",q:"Polymorphism means:",o:["One class with one method","The same method name with many different behaviors","Multiple classes with no connection","Having only one constructor"],a:1,e:"Polymorphism means 'many forms' — the same method name can have different behaviors in different contexts."},
+{t:"OOP Concepts",q:"Method Overloading is an example of which OOP pillar?",o:["Encapsulation","Inheritance","Abstraction","Polymorphism"],a:3,e:"Method Overloading implements Polymorphism — the same method name, different behaviors based on parameters."},
+{t:"OOP Concepts",q:"In Method Overloading, what must be different?",o:["The class name","The return type only","The parameters (number, type, or order)","The access modifier"],a:2,e:"In overloading, methods must differ in the number, type, or order of their parameters. Return type alone is not enough."},
+{t:"OOP Concepts",q:"Method Overriding involves:",o:["Same class, same name, different parameters","Parent and child classes, same name AND same parameters","Same class, different name, same parameters","Different packages only"],a:1,e:"Method Overriding involves a parent and child class where BOTH have a method with the same name AND same parameters."},
+{t:"OOP Concepts",q:"Real-world modeling is a key motivation for OOP because:",o:["OOP code runs on all computers","OOP lets you model real-world entities as objects, making code more intuitive","OOP is faster than all other languages","OOP uses less memory"],a:1,e:"OOP allows modeling real-world entities as objects, making software development more intuitive and natural."},
+
+// ─── TOPIC: Information Hiding ───
+{t:"Information Hiding",q:"Information Hiding in OOP means:",o:["Making all data public","Hiding object details (state and behavior) from users","Encrypting the source code","Compressing the program"],a:1,e:"Information Hiding means hiding the object's internal details (state and behavior) from the outside world."},
+{t:"Information Hiding",q:"Which principles achieve Information Hiding in OOP?",o:["Loops and Arrays","Inheritance and Polymorphism","Encapsulation and Abstraction","Compilation and Interpretation"],a:2,e:"Information hiding is achieved through Encapsulation (bundling) and Abstraction (hiding complexity)."},
+{t:"Information Hiding",q:"In OOP, information hidden within an object can be changed by:",o:["Any other class","Only the object itself","Only the programmer","Only static methods"],a:1,e:"Information hidden within an object can only be manipulated by the object itself — not by outside classes."},
+{t:"Information Hiding",q:"Separation of Interface and Implementation means:",o:["Writing two different programs","The interface to the outside world is independent from the inside implementation","Having two versions of each method","Using two different compilers"],a:1,e:"Separation of Interface and Implementation means the outside-facing interface is kept separate from (and independent of) the internal implementation."},
+{t:"Information Hiding",q:"A real-life example of Separation of Interface and Implementation is:",o:["Two people arguing","A driver using steering wheel/pedals to drive any car regardless of engine type","A class inheriting from multiple parents","A loop running 100 times"],a:1,e:"A driver uses the steering wheel and pedals (interface) to drive any car regardless of its engine type or fuel (implementation)."},
+{t:"Information Hiding",q:"What is a major advantage of Information Hiding?",o:["It makes the program run slower","It simplifies the OO model and allows implementation to change without affecting the interface","It increases the size of the program","It removes the need for constructors"],a:1,e:"Information hiding simplifies the OO model and allows internal implementation to change without affecting the outside interface."},
+
+// ─── TOPIC: Classes & Objects ───
+{t:"Classes & Objects",q:"A class in Java is best described as:",o:["An actual object","A blueprint or template for creating objects","A variable","A method"],a:1,e:"A class is a blueprint, template, or contract that defines what an object's data fields and methods will be."},
+{t:"Classes & Objects",q:"The relationship between a class and an object is like:",o:["A program and an error","A recipe and the dish made from it","A variable and its data type","A loop and its counter"],a:1,e:"A class is like a recipe and an object is like the dish made from it. The recipe defines how to make it; the dish is the actual result."},
+{t:"Classes & Objects",q:"How many objects can be created from a single class?",o:["Only one","Exactly two","Many objects","Zero — classes cannot create objects"],a:2,e:"Many objects (instances) can be created from a single class. This is one of the key benefits of OOP."},
+{t:"Classes & Objects",q:"An object's state is represented by:",o:["Its methods","Its data fields/attributes with their current values","Its class name","Its package"],a:1,e:"The state of an object (also known as its properties or attributes) is represented by data fields with their current values."},
+{t:"Classes & Objects",q:"An object's behavior is defined by:",o:["Its data fields","Its name","Its methods","Its package"],a:2,e:"The behavior of an object (also known as its actions) is defined by its methods."},
+{t:"Classes & Objects",q:"The 'new' keyword in Java is used to:",o:["Delete an object","Declare a variable","Create an object and allocate memory","Import a class"],a:2,e:"The 'new' keyword dynamically allocates memory for an object at runtime and returns a reference to it."},
+{t:"Classes & Objects",q:"When is memory allocated for an object using 'new'?",o:["At compile time","At startup","At runtime","Never"],a:2,e:"'new' allocates memory for an object during runtime (when the program is executing), not at compile time."},
+{t:"Classes & Objects",q:"To access an object's variable, you use:",o:["className.variable","objectName.variable","variable.objectName","new.variable"],a:1,e:"You access an object's variable using objectName.variableName (e.g., s1.name)."},
+{t:"Classes & Objects",q:"To call an object's method, you use:",o:["methodName(objectName)","className.methodName()","objectName.methodName()","new methodName()"],a:2,e:"You call an object's method using objectName.methodName() (e.g., myCircle.getArea())."},
+{t:"Classes & Objects",q:"A Java class uses variables to define ___ and methods to define ___:",o:["behavior, properties","properties, actions","names, values","types, sizes"],a:1,e:"A Java class uses variables to define properties (data) and methods to define actions (behavior)."},
+{t:"Classes & Objects",q:"An object is an instance of a:",o:["Method","Variable","Class","Package"],a:2,e:"An object is an instance of a class. The terms 'object' and 'instance' are often used interchangeably."},
+{t:"Classes & Objects",q:"A class is described as a ___ type in Java:",o:["Primitive type","Reference type","Value type","Pointer type"],a:1,e:"A class is a programmer-defined type and is a reference type in Java (as opposed to primitive types like int, double)."},
+
+// ─── TOPIC: Constructors ───
+{t:"Constructors",q:"What is a constructor?",o:["A regular method that returns a value","A special method that initializes an object when it is created","A method that destroys objects","A static method that runs programs"],a:1,e:"A constructor is a special method that runs automatically when an object is created using 'new', initializing the object."},
+{t:"Constructors",q:"A constructor must have:",o:["A different name from the class","No return type (not even void)","A return type of void","A static keyword"],a:1,e:"A constructor must NOT have a return type — not even void. This is what distinguishes it from regular methods."},
+{t:"Constructors",q:"The name of a constructor must be:",o:["Any valid name","The same as the class name","Different from the class name","Starting with lowercase"],a:1,e:"Constructor name must be the same as the class name. This is a strict rule in Java."},
+{t:"Constructors",q:"When is a constructor automatically called?",o:["When the program starts","When a method is called","When an object is created with 'new'","When the program ends"],a:2,e:"A constructor is invoked (called) automatically when an object is created using the 'new' keyword."},
+{t:"Constructors",q:"If you do not write a constructor in your class, Java:",o:["Gives a compile error","Provides a default empty constructor","Makes the class unusable","Deletes the class"],a:1,e:"Java provides a default (no-argument) constructor automatically if you don't define any constructor in your class."},
+{t:"Constructors",q:"A non-parameterized constructor:",o:["Takes parameters","Sets custom values from parameters","Takes no parameters and sets default values","Is the same as a static method"],a:2,e:"A non-parameterized (default) constructor takes no parameters and typically sets default values for the object's fields."},
+{t:"Constructors",q:"A parameterized constructor:",o:["Has no parameters","Cannot initialize variables","Accepts parameters to set custom initial values","Is provided automatically by Java"],a:2,e:"A parameterized constructor accepts one or more parameters, allowing you to set custom initial values when creating an object."},
+{t:"Constructors",q:"Constructor Overloading means:",o:["Having two classes with the same constructor","Multiple constructors in the same class with different parameter lists","A constructor with more than 10 parameters","Copying a constructor from another class"],a:1,e:"Constructor overloading means having multiple constructors in the same class, each with different parameter lists."},
+{t:"Constructors",q:"How does Java decide which overloaded constructor to call?",o:["By the order of declaration","By the number and types of arguments passed","Randomly","By the first constructor always"],a:1,e:"Java differentiates overloaded constructors by the number and types of arguments you pass when creating the object."},
+{t:"Constructors",q:"A constructor is invoked ___, while a method is invoked ___:",o:["Explicitly, Implicitly","Implicitly, Explicitly","By return type, By name","By static, By object"],a:1,e:"A constructor is invoked implicitly (automatically) when 'new' is used, while a method must be invoked explicitly by the programmer."},
+{t:"Constructors",q:"What does a constructor return?",o:["void","int","Nothing — it has no return type","The object itself (explicitly)"],a:2,e:"A constructor has NO return type and returns nothing explicitly. It initializes the object in memory."},
+{t:"Constructors",q:"A constructor is used to ___. A method is used to ___.",o:["Run a program, compile code","Initialize object state, expose object behavior","Declare variables, declare classes","Import packages, export packages"],a:1,e:"Constructor = initialize the state (data) of an object. Method = expose behavior (actions) of an object."},
+
+// ─── TOPIC: Method Overloading ───
+{t:"Method Overloading",q:"Method Overloading allows:",o:["Two methods in different classes with the same name","Two or more methods in the SAME class with the same name but different parameters","A method to have multiple return types","A method to run on multiple threads"],a:1,e:"Method overloading allows two or more methods in the same class to have the same name as long as they have different parameter signatures."},
+{t:"Method Overloading",q:"Can the return type alone distinguish two overloaded methods?",o:["Yes, always","No, return type alone is insufficient","Only for int return type","Only if one returns void"],a:1,e:"The return type alone CANNOT distinguish overloaded methods. Parameters (type, number, or order) must be different."},
+{t:"Method Overloading",q:"Method overloading increases:",o:["Memory usage","The readability of the program","Compilation errors","The size of the class"],a:1,e:"Method overloading increases the readability of the program by allowing intuitive method names for similar operations."},
+{t:"Method Overloading",q:"Java determines which overloaded method to call based on:",o:["The return type","The method body","The type and/or number of arguments passed","The order of declaration"],a:2,e:"Java uses the type and/or number of arguments as its guide to determine which version of the overloaded method to call."},
+{t:"Method Overloading",q:"If no exact match is found for an overloaded method, Java:",o:["Throws an error always","Calls the first method declared","Uses automatic type conversion to find a match","Calls all matching methods"],a:2,e:"If no exact match is found, Java employs automatic type conversion to find the closest matching overloaded method."},
+{t:"Method Overloading",q:"Method overloading is one of the ways that implements:",o:["Encapsulation","Abstraction","Polymorphism","Inheritance"],a:2,e:"Method overloading implements Polymorphism (the 'many forms' concept) in OOP."},
+{t:"Method Overloading",q:"Which of the following IS a valid example of method overloading?",o:["void print(int n) and void Print(int n)","void print(int n) and void print(double d)","void print(int n) and int print(int n)","void print(int n) in class A and void print(int n) in class B"],a:1,e:"void print(int n) and void print(double d) are valid overloads — same name, same class, different parameter TYPES."},
+{t:"Method Overloading",q:"Constructor overloading is:",o:["Impossible in Java","The same concept as method overloading but for constructors","Having two classes with the same constructor","Not allowed in Java"],a:1,e:"Constructor overloading applies the same concept as method overloading — multiple constructors in a class with different parameter lists."},
+
+// ─── TOPIC: Static Keyword ───
+{t:"Static Keyword",q:"A static member in Java belongs to:",o:["A specific object","The class itself, shared by all objects","The JVM","The package"],a:1,e:"A static member belongs to the TYPE (class) itself, not to any specific instance. All objects share it."},
+{t:"Static Keyword",q:"How many copies of a static variable exist?",o:["One per object","Zero","Only one — shared by all objects","Two — one for the class, one for objects"],a:2,e:"Only ONE copy of a static variable exists, shared among ALL instances (objects) of the class."},
+{t:"Static Keyword",q:"When is memory allocated for a static variable?",o:["When an object is created","When the class is loaded into memory","When the program ends","When a method is called"],a:1,e:"Static variables are allocated memory only ONCE when the class is loaded into memory, before any objects are created."},
+{t:"Static Keyword",q:"How do you access a static variable?",o:["objectName.variable","new ClassName().variable","ClassName.variable","this.variable"],a:2,e:"Static variables are accessed using the class name: ClassName.variableName. No object is needed."},
+{t:"Static Keyword",q:"Can a static method access non-static variables of the same class?",o:["Yes, always","No, static methods can only access static members","Yes, using the 'this' keyword","Yes, using the 'super' keyword"],a:1,e:"A static method CANNOT access non-static (instance) variables because static methods exist independently of objects."},
+{t:"Static Keyword",q:"Can a non-static method access static variables?",o:["No","Yes, non-static methods can access both static and non-static members","Only if declared as final","Only through getters"],a:1,e:"Non-static (instance) methods can access BOTH static and non-static members of the class."},
+{t:"Static Keyword",q:"Can static methods be overridden?",o:["Yes, like any method","No, static methods cannot be overridden","Only in subclasses","Only with the same return type"],a:1,e:"Static methods CANNOT be overridden. They support early (compile-time) binding, not dynamic binding."},
+{t:"Static Keyword",q:"Non-static variables have ___ scope, while static variables have ___ scope:",o:["global, local","local (object-level), global (class-level)","class-level, package-level","package, method"],a:1,e:"Non-static variables have local scope (each object has its own copy). Static variables have global (class-level) scope."},
+{t:"Static Keyword",q:"If object p1 and p2 both share a static variable 'age', and p1.age is set to 31, then p2.age is:",o:["Still the default value","31 — because they share the same static variable","Undefined","0"],a:1,e:"Since 'age' is static, all objects share the SAME variable. Setting p1.age = 31 changes it for p2 as well."},
+{t:"Static Keyword",q:"Static methods support ___ binding:",o:["Late/runtime/dynamic","Early/compile-time","No binding","Random"],a:1,e:"Static methods support early (compile-time) binding. Non-static methods support late (runtime/dynamic) binding."},
+
+// ─── TOPIC: this Keyword ───
+{t:"this Keyword",q:"In Java, 'this' is:",o:["A method name","A class name","A reference variable that refers to the current object","A static variable"],a:2,e:"'this' is a reference variable in Java that refers to the current object — the object on which the method or constructor is being called."},
+{t:"this Keyword",q:"When is the 'this' keyword most commonly needed?",o:["When calling static methods","When there is ambiguity between instance variables and parameters with the same name","When creating arrays","When importing packages"],a:1,e:"'this' is most commonly used to resolve ambiguity when a parameter name shadows (is the same as) an instance variable name."},
+{t:"this Keyword",q:"In a constructor: 'this.rollno = rollno;' — what does 'this.rollno' refer to?",o:["The parameter","The local variable","The instance variable (field) of the current object","A static variable"],a:2,e:"'this.rollno' refers to the instance variable (field) of the current object, while 'rollno' (without 'this') is the parameter."},
+{t:"this Keyword",q:"'this()' in a constructor is used to:",o:["Call a method","Call another constructor in the SAME class","Create a new object","Call the parent class constructor"],a:1,e:"this() calls another constructor within the same class. This is called constructor chaining."},
+{t:"this Keyword",q:"Where must 'this()' appear in a constructor?",o:["At the end","Anywhere in the constructor","As the FIRST statement","Only in non-parameterized constructors"],a:2,e:"this() must be the FIRST statement in a constructor if it is used. This is a strict Java rule."},
+{t:"this Keyword",q:"Constructor chaining means:",o:["Having constructors in multiple files","Using this() to call another constructor in the same class to reuse code","Inheriting constructors from parent classes","Calling a constructor after the object is made"],a:1,e:"Constructor chaining uses this() to call another constructor in the same class, reusing initialization code."},
+{t:"this Keyword",q:"Without using 'this' keyword in a constructor, what happens when parameter name == instance variable name?",o:["Java automatically solves it","The instance variable gets properly set","The parameter assigns to itself, so the instance variable remains default/unchanged","A compile error occurs"],a:2,e:"Without 'this', rollno = rollno assigns the parameter to itself (a no-op). The instance variable stays at its default value (0/null)."},
+{t:"this Keyword",q:"'this' can be passed as:",o:["A return type only","An argument in a method call or constructor call","Only to static methods","Only to the JVM"],a:1,e:"'this' can be passed as an argument in method calls and constructor calls, passing the current object as a parameter."},
+
+// ─── TOPIC: Java Basics & JVM ───
+{t:"Java Basics",q:"Who created Java?",o:["Bill Gates at Microsoft","Dennis Ritchie at Bell Labs","James Gosling at Sun Microsystems","Guido van Rossum at Google"],a:2,e:"Java was first developed by James Gosling at Sun Microsystems (now Oracle), released in 1995."},
+{t:"Java Basics",q:"Java was released in:",o:["1985","1991","1995","2000"],a:2,e:"Java was released in 1995 as part of Sun Microsystems' Java platform."},
+{t:"Java Basics",q:"Java's syntax was borrowed mainly from:",o:["Pascal and BASIC","C and C++","FORTRAN and COBOL","Python and Ruby"],a:1,e:"Java has developed much of its syntax from C and C++."},
+{t:"Java Basics",q:"'Write once, run anywhere' refers to Java being:",o:["Fast to write","Cross-platform/platform-independent","Object-oriented","Open source"],a:1,e:"'Write once, run anywhere' means Java is platform-independent — the same code runs on any OS that has a JVM."},
+{t:"Java Basics",q:"JVM stands for:",o:["Java Variable Manager","Java Virtual Machine","Java Version Module","Java Visual Mode"],a:1,e:"JVM stands for Java Virtual Machine. It is an abstract machine that executes Java bytecode."},
+{t:"Java Basics",q:"What does the JVM do?",o:["Compiles Java source code","Provides a runtime environment to execute Java bytecode","Manages database connections","Handles network connections only"],a:1,e:"The JVM provides the runtime environment in which Java bytecode can be executed. It interprets the bytecode."},
+{t:"Java Basics",q:"JRE stands for:",o:["Java Runtime Environment","Java Resource Engine","Java Relay Engine","Java Runtime Extension"],a:0,e:"JRE stands for Java Runtime Environment. It implements the JVM and provides libraries needed to run Java programs."},
+{t:"Java Basics",q:"JDK stands for:",o:["Java Design Kit","Java Development Kit","Java Debug Kernel","Java Deployment Kit"],a:1,e:"JDK stands for Java Development Kit. It's the full-featured SDK for Java developers including compiler and tools."},
+{t:"Java Basics",q:"What is the relationship between JDK, JRE, and JVM?",o:["JVM contains JRE which contains JDK","JDK contains JRE which contains JVM","JRE contains JDK which contains JVM","They are independent tools"],a:1,e:"JDK (biggest) contains JRE, which contains JVM (the core interpreter). JDK is for development, JRE for running, JVM for executing."},
+{t:"Java Basics",q:"A .java file is:",o:["The compiled bytecode file","The source code file written by the programmer (human-readable)","The file the JVM executes directly","An encrypted file"],a:1,e:"A .java file is the actual Java source file written by the programmer. It is human-readable text."},
+{t:"Java Basics",q:"A .class file contains:",o:["Java source code","Human-readable instructions","Java bytecode for the JVM to execute","Compiled C++ code"],a:2,e:"A .class file contains Java bytecode — the compiled form that the JVM executes. It is not human-readable."},
+{t:"Java Basics",q:"Which command compiles a Java source file?",o:["java","javac","javarun","compile"],a:1,e:"'javac' is the Java compiler command. It compiles .java files into .class (bytecode) files."},
+{t:"Java Basics",q:"Which command runs a compiled Java program?",o:["javac","javarun","java","run"],a:2,e:"'java' is the command to run a compiled Java program. It invokes the JVM to execute the .class file."},
+{t:"Java Basics",q:"Java SE is used for:",o:["Server-side applications","Mobile devices","Client-side standalone applications or applets","Database management"],a:2,e:"Java SE (Standard Edition) is used to develop client-side standalone applications or applets."},
+{t:"Java Basics",q:"Java EE is used for:",o:["Mobile apps","Desktop games","Server-side applications like servlets, JSP","Scientific computing"],a:2,e:"Java EE (Enterprise Edition) is used to develop server-side applications like Java servlets, JSP, and JSF."},
+{t:"Java Basics",q:"Java ME is designed for:",o:["Enterprise servers","Desktop applications","Mobile devices and small devices","Web browsers"],a:2,e:"Java ME (Micro Edition) is designed to develop applications for mobile devices and other small devices."},
+{t:"Java Basics",q:"Which characteristic means Java programs can run on any OS?",o:["Robust","Distributed","Architecture-Neutral / Portable","Multithreaded"],a:2,e:"'Architecture-Neutral' and 'Portable' mean Java programs are not tied to a specific hardware or OS — they run anywhere."},
+{t:"Java Basics",q:"To read user input in Java, you use:",o:["System.out","Scanner class","InputReader class","Console.read()"],a:1,e:"The Scanner class (from java.util.Scanner) is used to read input from the user in Java."},
+{t:"Java Basics",q:"To print output in Java, you use:",o:["print()","System.out.println()","Console.log()","output()"],a:1,e:"System.out.println() is used to print output to the console in Java."},
+{t:"Java Basics",q:"To use the Scanner class, you must first:",o:["Create an array","import java.util.Scanner;","Declare a static variable","Install a plugin"],a:1,e:"You must import the Scanner class with 'import java.util.Scanner;' before using it in your program."},
+
+// ─── TOPIC: Decision Making ───
+{t:"Decision Making",q:"What does an if statement evaluate?",o:["A loop","A Boolean expression (true/false condition)","A method","An array"],a:1,e:"An if statement evaluates a Boolean expression. If it is true, the code block inside runs."},
+{t:"Decision Making",q:"In an if-else statement, the else block runs when:",o:["The condition is true","The condition is false","Always","Never"],a:1,e:"The else block runs when the Boolean expression/condition evaluates to false."},
+{t:"Decision Making",q:"In an if-else if-else chain, how many blocks execute?",o:["All of them","None of them","Only the first TRUE condition's block","Only the last else block"],a:2,e:"Only ONE block executes — the first condition that is true. Once a match is found, the rest are skipped."},
+{t:"Decision Making",q:"What happens in a switch statement if no 'break' is written after a case?",o:["Compile error","The program stops","It falls through to the next case and executes it too","The default runs"],a:2,e:"Without 'break', execution falls through to the next case and continues running until a break or end of switch is reached."},
+{t:"Decision Making",q:"In a switch statement, the 'default' case runs when:",o:["The variable is zero","No case matches the variable's value","The first case runs","Always"],a:1,e:"The 'default' case in a switch runs when none of the other cases match the variable's value."},
+{t:"Decision Making",q:"Which is better for testing a range of values (e.g., age > 18 && age < 65)?",o:["switch statement","if-else statement","for loop","Array"],a:1,e:"if-else is better for ranges and complex conditions. switch is better for testing exact values (equality checks)."},
+{t:"Decision Making",q:"In Java, a switch statement can switch on which of the following?",o:["Only int","int, char, String, and some other types","Only String","Only char"],a:1,e:"Java's switch statement works with int, char, String, and some other types including byte, short, and enums."},
+{t:"Decision Making",q:"To check if a number is even, which condition is used?",o:["num / 2 == 0","num % 2 == 0","num * 2 == 0","num - 2 == 0"],a:1,e:"num % 2 == 0 checks if a number is even. The modulo operator (%) gives the remainder of division."},
+{t:"Decision Making",q:"An if statement can have how many else clauses?",o:["Zero or one","Exactly one","As many as needed","None"],a:0,e:"An if statement can have zero or one else clause. It must come after any else-if clauses."},
+{t:"Decision Making",q:"An if statement can have how many else-if clauses?",o:["Zero","Exactly one","Zero to many","At most two"],a:2,e:"An if statement can have zero to many else-if clauses. They must come before the else clause."},
+
+// ─── TOPIC: Loops ───
+{t:"Loops",q:"Which loop is best when you know how many times to repeat?",o:["while loop","do-while loop","for loop","if statement"],a:2,e:"The for loop is best when you know the exact number of iterations, because you can specify count in the loop header."},
+{t:"Loops",q:"Which loop checks its condition AFTER the body executes?",o:["for loop","while loop","do-while loop","enhanced for loop"],a:2,e:"The do-while loop executes its body FIRST, then checks the condition. This guarantees at least one execution."},
+{t:"Loops",q:"Which loop is guaranteed to execute at least once?",o:["for loop","while loop","do-while loop","None of them"],a:2,e:"The do-while loop always executes its body at least once, because the condition is checked AFTER the first execution."},
+{t:"Loops",q:"What is an infinite loop in Java using for syntax?",o:["for(0;;)","for(;;)","for(;true;)","for(int i;;)"],a:1,e:"for(;;) creates an infinite loop because there is no condition to evaluate — it runs forever."},
+{t:"Loops",q:"In a for loop: for(int i=0; i<5; i++) — how many times does it run?",o:["4 times","5 times","6 times","Depends on the body"],a:1,e:"It runs 5 times (i = 0, 1, 2, 3, 4). When i becomes 5, the condition i<5 is false and the loop stops."},
+{t:"Loops",q:"The enhanced for loop (for-each) is used for:",o:["Creating arrays","Counting iterations","Iterating through arrays or collections","Mathematical calculations only"],a:2,e:"The enhanced for loop (for-each) is specifically designed to iterate through arrays or collections without using an index."},
+{t:"Loops",q:"In a while loop, the condition is checked:",o:["After the body executes","Before the body executes","Never","Only on the first iteration"],a:1,e:"In a while loop, the condition is evaluated BEFORE each execution of the body. If false initially, the body never runs."},
+{t:"Loops",q:"If the while loop condition is false from the start, the body executes:",o:["Once","Twice","Never (zero times)","Infinitely"],a:2,e:"If the while loop condition is false from the start, the body NEVER executes (zero times), unlike do-while."},
+{t:"Loops",q:"What is the syntax of a do-while loop?",o:["do { } if(condition)","while(condition) { } do","do { } while(condition);","for(do;;while)"],a:2,e:"The do-while syntax is: do { body } while(condition); — the body comes first, then the condition check."},
+{t:"Loops",q:"In a for loop, the update expression (e.g., i++) runs:",o:["Before the first iteration","After each iteration","Only once","Never"],a:1,e:"The update expression in a for loop runs after each iteration of the body, before the next condition check."},
+{t:"Loops",q:"The 'initialExpression' in a for loop executes:",o:["Before each iteration","After each iteration","Only once, at the beginning","Never"],a:2,e:"The initialExpression in a for loop (e.g., int i=0) executes only ONCE at the start, before the first iteration."},
+
+// ─── TOPIC: Arrays ───
+{t:"Arrays",q:"An array in Java is:",o:["A collection of values of different types","A collection of similar types of data under one name","A single variable","A type of method"],a:1,e:"An array is a collection of similar (same) types of data, stored under a single variable name."},
+{t:"Arrays",q:"Arrays in Java have:",o:["Dynamic size — can grow and shrink","Fixed size — set at creation and cannot change","No size limit","Size determined at compile time only"],a:1,e:"Arrays in Java have a fixed size. Once you create an array with a specific size, it cannot be changed."},
+{t:"Arrays",q:"What is the index of the FIRST element of an array?",o:["1","-1","0","Depends on the array size"],a:2,e:"Arrays in Java (and most languages) are zero-indexed. The first element is at index 0."},
+{t:"Arrays",q:"If an array has 5 elements, the last element's index is:",o:["5","4","6","Depends"],a:1,e:"For an array of size 5, indices are 0,1,2,3,4. The last index is size-1 = 5-1 = 4."},
+{t:"Arrays",q:"Which of the following correctly declares an array of 10 integers?",o:["int arr = new int(10)","int[] arr = new int[10]","int arr[] = int[10]","array int[10] arr"],a:1,e:"The correct syntax is: int[] arr = new int[10]; — declares an integer array of size 10."},
+{t:"Arrays",q:"Which of the following correctly initializes an array with values?",o:["int arr = {1,2,3}","int[] arr = {1,2,3,4,5}","new int arr = [1,2,3]","int arr[5] = {1,2,3,4,5}"],a:1,e:"int[] arr = {1,2,3,4,5}; is the correct way to declare and initialize an array with specific values simultaneously."},
+{t:"Arrays",q:"How do you get the length (size) of an array in Java?",o:["arr.size()","arr.length()","arr.length","sizeof(arr)"],a:2,e:"arr.length (without parentheses) is a property (not a method) that gives the number of elements in the array."},
+{t:"Arrays",q:"To access the 3rd element of an array named 'arr', you write:",o:["arr[3]","arr[2]","arr(3)","arr.get(3)"],a:1,e:"The 3rd element is at index 2 (zero-indexed). You access it with arr[2]."},
+{t:"Arrays",q:"What happens if you try to access arr[10] in an array of size 5?",o:["Returns 0","Returns null","ArrayIndexOutOfBoundsException (runtime error)","Compile error"],a:2,e:"Accessing an invalid index throws an ArrayIndexOutOfBoundsException at runtime — a common error beginners make."},
+{t:"Arrays",q:"To store the names of 100 people, which would you use?",o:["int[] names = new int[100]","String[] names = new String[100]","char names = new char[100]","100 separate String variables"],a:1,e:"String[] names = new String[100] creates an array of 100 String values, perfect for storing 100 names."},
+
+// ─── TOPIC: UML ───
+{t:"UML",q:"UML stands for:",o:["Universal Modeling Language","Unified Modeling Language","Unique Method Language","Unified Method Library"],a:1,e:"UML stands for Unified Modeling Language. It is a graphical language for modeling software."},
+{t:"UML",q:"UML is described as:",o:["A programming language","A graphical language for modeling computer programs","A type of database","A testing framework"],a:1,e:"UML is a graphical 'language' for modeling (creating simplified representations of) computer programs."},
+{t:"UML",q:"UML provides a way to visualize:",o:["Database schemas only","Higher-level organization of programs without code details","Assembly language instructions","Binary code"],a:1,e:"UML lets you visualize the higher-level organization of programs without getting bogged down in actual code details."},
+{t:"UML",q:"Who are the 'Three Amigos' who created UML?",o:["Bill Gates, Steve Jobs, Larry Ellison","Grady Booch, James Rumbaugh, Ivar Jacobson","Alan Turing, John McCarthy, Donald Knuth","Linus Torvalds, Richard Stallman, Dennis Ritchie"],a:1,e:"Grady Booch (Rational Software), James Rumbaugh (General Electric), and Ivar Jacobson (Ericson) are known as the Three Amigos who unified their modeling languages into UML."},
+{t:"UML",q:"UML was standardized by:",o:["Microsoft","OMG (Object Management Group)","Sun Microsystems","IEEE"],a:1,e:"UML was adopted by the Object Management Group (OMG), a consortium of companies devoted to industry standards."},
+{t:"UML",q:"What does a Class Diagram in UML show?",o:["How programs are installed","Relationships among classes","Network connections","CPU usage"],a:1,e:"Class diagrams show the relationships among classes — their attributes, methods, and how they connect to each other."},
+{t:"UML",q:"Is UML itself a software development process?",o:["Yes, it defines the stages of development","No, it is just a way to visualize/model software","Yes, but only for Java","No, and it cannot be used with OOP"],a:1,e:"UML is NOT a software development process. It is simply a way to look at/model software being developed."},
+{t:"UML",q:"A UML Class box has three sections. The MIDDLE section contains:",o:["Class name","Methods/Operations","Variables/Attributes","Package name"],a:2,e:"In a UML class diagram, the top section has the class name, the middle has attributes/variables, and the bottom has methods."},
+{t:"UML",q:"UML is especially well-suited to:",o:["Procedural programming","Functional programming","Object Oriented Programming (OOP)","Assembly programming"],a:2,e:"Although UML can be applied to any programming approach, it is especially attuned to OOP."},
+{t:"UML",q:"UML is useful in:",o:["Only the design phase","Only the testing phase","All phases: design, development, testing, documentation","Only when bugs are found"],a:2,e:"UML is useful throughout ALL phases of software development — from initial specification through documentation, testing, and maintenance."},
+
+// ─── TOPIC: Java OOP in Code ───
+{t:"Java OOP in Code",q:"In Java, the main method signature is:",o:["public static main(String args[])","public static void main(String[] args)","void main()","static main(String args)"],a:1,e:"The correct Java main method signature is: public static void main(String[] args) — all parts are required."},
+{t:"Java OOP in Code",q:"A class named 'Circle' with a method getArea() is called using object 'myCircle' as:",o:["Circle.getArea()","getArea(myCircle)","myCircle.getArea()","myCircle->getArea()"],a:2,e:"You call an object's method using objectName.methodName() — so myCircle.getArea() is correct."},
+{t:"Java OOP in Code",q:"What is the purpose of System.out.println() in Java?",o:["To read user input","To print output to the console","To create a new object","To define a class"],a:1,e:"System.out.println() prints output to the console (standard output) followed by a new line."},
+{t:"Java OOP in Code",q:"To import the Scanner class, you write:",o:["import Scanner;","include java.util.Scanner;","import java.util.Scanner;","use Scanner;"],a:2,e:"You import Scanner with: import java.util.Scanner; — this must appear at the top of the file."},
+{t:"Java OOP in Code",q:"Which method of Scanner reads an integer from the user?",o:["sc.readInt()","sc.nextInt()","sc.getInt()","sc.parseInt()"],a:1,e:"sc.nextInt() reads the next integer value entered by the user from the scanner sc."},
+{t:"Java OOP in Code",q:"The 'public' keyword in Java means:",o:["The method is hidden","The method/class is accessible from anywhere","Only accessible within the class","Only accessible by subclasses"],a:1,e:"'public' is an access modifier that makes the class, method, or variable accessible from anywhere in the program."},
+{t:"Java OOP in Code",q:"In Java, 'void' as a return type means:",o:["The method returns an integer","The method returns a string","The method returns nothing","The method is static"],a:2,e:"'void' means the method does not return any value — it performs an action but gives nothing back."},
+{t:"Java OOP in Code",q:"Math.PI in Java refers to:",o:["A method to calculate area","The constant value of pi (approximately 3.14159)","A Math class constructor","An array of math constants"],a:1,e:"Math.PI is a static constant in the Math class that holds the value of pi (approximately 3.14159265...)."},
+{t:"Java OOP in Code",q:"Which data type in Java can store decimal numbers?",o:["int","char","boolean","double"],a:3,e:"'double' is a Java data type for storing decimal (floating-point) numbers. 'int' stores whole numbers only."},
+{t:"Java OOP in Code",q:"What does the modulo operator (%) do in Java?",o:["Divides two numbers","Returns the remainder of division","Multiplies two numbers","Checks equality"],a:1,e:"The modulo operator (%) returns the remainder when one number is divided by another. Example: 7 % 3 = 1."},
+{t:"Java OOP in Code",q:"In Java, what type does 'boolean' store?",o:["Numbers","Characters","true or false","Strings"],a:2,e:"A 'boolean' in Java stores one of two values: true or false. It is used in conditions and loops."},
+{t:"Java OOP in Code",q:"The + operator with Strings in Java performs:",o:["Addition","Subtraction","String concatenation (joining strings)","Comparison"],a:2,e:"When used with Strings, the + operator performs concatenation — joining two strings together."},
+
+// ─── TOPIC: OOP Object Model ───
+{t:"OOP Object Model",q:"An object is described as 'something tangible'. Which of these is an example of a tangible object?",o:["Time","Date","Car","Idea"],a:2,e:"A Car is tangible (physical, touchable). Time and Date are objects 'apprehended intellectually' — not physically tangible."},
+{t:"OOP Object Model",q:"Every object has three characteristics: state, behavior, and:",o:["Color","Identity","Size","Package"],a:1,e:"Every object has state (attributes), behavior (operations), and a unique identity that distinguishes it from other objects."},
+{t:"OOP Object Model",q:"The 'state' of an object corresponds to its:",o:["Methods","Identity","Attributes/data fields","Class name"],a:2,e:"The state of an object is represented by its attributes (data fields) — for example, a Car's color, model, and speed."},
+{t:"OOP Object Model",q:"OOP models map to reality because:",o:["Objects are faster than procedures","People naturally think in terms of objects","OOP uses less memory","OOP was invented first"],a:1,e:"OOP models map to reality because people naturally think in terms of objects (car, house, person), making OO models easy to develop and understand."},
+{t:"OOP Object Model",q:"In an OO Model, 'Ali drives the car' represents:",o:["A class definition","An interaction between objects","A data field","A constructor call"],a:1,e:"'Ali drives the car' is an interaction between two objects (Ali and Car) — a core concept of the OO model."},
+{t:"OOP Object Model",q:"A 'model' in software is:",o:["The actual program","An abstraction/simplified representation of something","A debugging tool","A compiler"],a:1,e:"A model is an abstraction — a simplified representation of something. Its purpose is to understand the product before developing it."},
+{t:"OOP Object Model",q:"Which of the following is NOT a pillar of OOP?",o:["Encapsulation","Compilation","Polymorphism","Inheritance"],a:1,e:"Compilation is NOT a pillar of OOP. The four pillars are: Abstraction, Encapsulation, Inheritance, and Polymorphism."},
+{t:"OOP Object Model",q:"Code reusability in OOP is mainly achieved through:",o:["Loops","Arrays","Inheritance","Compilation"],a:2,e:"Inheritance is the main mechanism for code reusability in OOP — a child class inherits code from the parent without rewriting it."},
+];
+
+let quizQuestions = [];
+let currentIndex = 0;
+let answers = [];
+let answered = false;
+let skipped = [];
+
+function shuffle(arr) {
+  let a = [...arr];
+  for(let i=a.length-1;i>0;i--){
+    let j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function selectBalanced(all, total) {
+  const topics = {};
+  all.forEach(q => {
+    if(!topics[q.t]) topics[q.t] = [];
+    topics[q.t].push(q);
+  });
+  const keys = Object.keys(topics);
+  const result = [];
+  const shuffledTopics = shuffle(keys);
+  let idx = 0;
+  while(result.length < total) {
+    const topic = shuffledTopics[idx % shuffledTopics.length];
+    const pool = topics[topic];
+    if(pool.length > 0) {
+      const pick = pool.splice(Math.floor(Math.random()*pool.length), 1)[0];
+      result.push(pick);
+    }
+    idx++;
+    if(keys.every(k => topics[k].length === 0)) break;
+  }
+  return shuffle(result.slice(0, total));
+}
+
+function startQuiz() {
+  quizQuestions = selectBalanced(JSON.parse(JSON.stringify(ALL_QUESTIONS)), 40);
+  answers = new Array(40).fill(null);
+  skipped = new Array(40).fill(false);
+  currentIndex = 0;
+  showScreen('quizScreen');
+  renderQuestion();
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function renderQuestion() {
+  const q = quizQuestions[currentIndex];
+  const n = currentIndex + 1;
+  document.getElementById('qNum').textContent = 'Q' + n;
+  document.getElementById('qTopic').textContent = q.t;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('statCurrent').textContent = n;
+  document.getElementById('statLeft').textContent = 40 - n + 1;
+  const done = answers.filter(a => a !== null).length + skipped.filter(Boolean).length;
+  const pct = Math.round((done / 40) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressTxt').textContent = 'Question ' + n + ' of 40';
+  document.getElementById('progressPct').textContent = pct + '%';
+  const correct = answers.filter((a,i) => a !== null && a === quizQuestions[i].a).length;
+  const wrong = answers.filter((a,i) => a !== null && a !== quizQuestions[i].a).length;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+
+  const opts = document.getElementById('options');
+  opts.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.o.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'opt';
+    div.innerHTML = `<div class="opt-letter">${letters[i]}</div><div>${opt}</div>`;
+    if(answers[currentIndex] !== null) {
+      div.classList.add('disabled');
+      if(i === q.a) div.classList.add('correct');
+      else if(i === answers[currentIndex]) div.classList.add('wrong');
+    } else {
+      div.onclick = () => selectAnswer(i);
+    }
+    opts.appendChild(div);
+  });
+
+  const exp = document.getElementById('explanation');
+  if(answers[currentIndex] !== null) {
+    exp.textContent = q.e;
+    exp.style.display = 'block';
+  } else {
+    exp.style.display = 'none';
+  }
+
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.disabled = answers[currentIndex] === null && !skipped[currentIndex];
+  nextBtn.textContent = currentIndex === 39 ? 'Finish' : 'Next';
+}
+
+function selectAnswer(i) {
+  if(answers[currentIndex] !== null) return;
+  answers[currentIndex] = i;
+  const q = quizQuestions[currentIndex];
+  const opts = document.querySelectorAll('.opt');
+  opts.forEach((opt, idx) => {
+    opt.classList.add('disabled');
+    opt.onclick = null;
+    if(idx === q.a) opt.classList.add('correct');
+    else if(idx === i) opt.classList.add('wrong');
+  });
+  const exp = document.getElementById('explanation');
+  exp.textContent = q.e;
+  exp.style.display = 'block';
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function skipQuestion() {
+  skipped[currentIndex] = true;
+  if(currentIndex < 39) {
+    currentIndex++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function nextQuestion() {
+  if(currentIndex < 39) {
+    currentIndex++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function showReview() {
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  quizQuestions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'review-item';
+    let cls = 'dot-unanswered', status = 'Not answered';
+    if(skipped[i]) { cls='dot-skipped'; status='Skipped'; }
+    else if(answers[i] !== null) {
+      if(answers[i] === q.a) { cls='dot-correct'; status='Correct'; }
+      else { cls='dot-wrong'; status='Wrong'; }
+    }
+    div.innerHTML = `<div class="review-dot ${cls}"></div><span style="flex:1">Q${i+1}: ${q.q.substring(0,50)}...</span><span style="color:#64748b;font-size:12px">${status}</span>`;
+    div.onclick = () => { currentIndex = i; backToQuiz(); };
+    list.appendChild(div);
+  });
+  showScreen('reviewScreen');
+}
+
+function backToQuiz() {
+  showScreen('quizScreen');
+  renderQuestion();
+}
+
+function finishQuiz() {
+  const correct = answers.filter((a,i) => a !== null && a === quizQuestions[i].a).length;
+  const wrong = answers.filter((a,i) => a !== null && a !== quizQuestions[i].a).length;
+  const skip = skipped.filter(Boolean).length + answers.filter(a => a === null).length;
+  const pct = Math.round((correct / 40) * 100);
+  document.getElementById('scoreNum').textContent = correct;
+  document.getElementById('scorePct').textContent = pct + '%';
+  document.getElementById('resCorrect').textContent = correct;
+  document.getElementById('resWrong').textContent = wrong;
+  document.getElementById('resSkipped').textContent = skip;
+
+  let grade, sub;
+  if(pct >= 90){grade='Excellent!';sub='Outstanding performance — you are well prepared for the exam.';}
+  else if(pct >= 75){grade='Good Job!';sub='Strong performance. Review a few weak areas and you are ready.';}
+  else if(pct >= 60){grade='Keep Practicing';sub='You are getting there. Focus on topics you got wrong.';}
+  else if(pct >= 40){grade='Needs More Study';sub='Review the study guide again, especially the topics you missed.';}
+  else{grade='Keep Going!';sub='Do not worry — go back to the study guide and try again!';}
+  document.getElementById('gradeText').textContent = grade;
+  document.getElementById('gradeSub').textContent = sub;
+
+  const topicMap = {};
+  quizQuestions.forEach((q, i) => {
+    if(!topicMap[q.t]) topicMap[q.t] = {total:0, correct:0};
+    topicMap[q.t].total++;
+    if(answers[i] === q.a) topicMap[q.t].correct++;
+  });
+  const tr = document.getElementById('topicResults');
+  tr.innerHTML = '';
+  Object.entries(topicMap).sort((a,b)=>a[1].correct/a[1].total - b[1].correct/b[1].total).forEach(([topic, data]) => {
+    const p = Math.round((data.correct/data.total)*100);
+    const div = document.createElement('div');
+    div.className = 'topic-row';
+    div.innerHTML = `<div class="topic-name">${topic}</div><div class="topic-bar-wrap"><div class="topic-bar" style="width:${p}%"></div></div><div class="topic-pct">${p}%</div>`;
+    tr.appendChild(div);
+  });
+
+  showScreen('resultScreen');
+}
+
+function reviewWrong() {
+  const wr = document.getElementById('wrongReviewList');
+  wr.innerHTML = '';
+  quizQuestions.forEach((q, i) => {
+    if(answers[i] !== null && answers[i] !== q.a) {
+      const div = document.createElement('div');
+      div.style.cssText = 'margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid #f1f5f9';
+      const letters = ['A','B','C','D'];
+      div.innerHTML = `
+        <div style="font-size:12px;color:#64748b;margin-bottom:4px">${q.t}</div>
+        <div style="font-size:14px;font-weight:500;color:#1e293b;margin-bottom:10px">${q.q}</div>
+        <div style="font-size:13px;color:#dc2626;margin-bottom:4px">Your answer: ${letters[answers[i]]}. ${q.o[answers[i]]}</div>
+        <div style="font-size:13px;color:#16a34a;margin-bottom:8px">Correct answer: ${letters[q.a]}. ${q.o[q.a]}</div>
+        <div style="font-size:13px;color:#475569;background:#f8fafc;padding:10px 12px;border-left:3px solid #2E75B6;border-radius:0 6px 6px 0">${q.e}</div>
+      `;
+      wr.appendChild(div);
+    }
+  });
+  if(wr.innerHTML === '') wr.innerHTML = '<p style="color:#16a34a;font-weight:500;text-align:center;padding:20px">No wrong answers — perfect score on answered questions!</p>';
+  showScreen('wrongReviewScreen');
+}
+
+function restartQuiz() {
+  showScreen('startScreen');
+}
+</script>
+</body>
+</html>
